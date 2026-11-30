@@ -369,7 +369,7 @@ def merge(dbs):
                     out.setdefault("spells", {})[sid] = out.get("spells", {}).get(sid, 0) + int(count or 0)
             for field in ("greeting", "family"):
                 vote("npc", nid, field, npc.get(field))
-            for field in ("power", "inn"):
+            for field in ("power", "inn", "display"):
                 if npc.get(field) is not None:
                     out[field] = npc[field]
             for text, how in items(npc.get("says")):
@@ -560,7 +560,7 @@ def merge(dbs):
             eid = key_int(key)
             if eid is None or not isinstance(enc, dict):
                 continue
-            out = encounters.setdefault(eid, {"kills": 0, "wipes": 0, "npcs": set(), "difficulties": set()})
+            out = encounters.setdefault(eid, {"kills": 0, "wipes": 0, "npcs": set(), "difficulties": set(), "spots": {}})
             for field in ("name", "instance"):
                 if enc.get(field):
                     out[field] = enc[field]
@@ -572,6 +572,7 @@ def merge(dbs):
             for difficulty, _ in items(enc.get("difficulties")):
                 if key_int(difficulty) is not None:
                     out["difficulties"].add(key_int(difficulty))
+            add_spots(out["spots"], enc.get("spots"))  # where its fights started (collector 1.1.0)
         for map_key, names in items(db.get("areas")):
             mid = key_int(map_key)
             if mid is None:
@@ -818,7 +819,7 @@ def build(data):
     trainers = data["trainers"]
     loot = {k: {kk: vv for kk, vv in v.items()} for k, v in data["loot"].items()}
     written = [
-        write_table("npcs", npcs, "[npcID] = { name, title, minLevel, maxLevel, boss, class, type, faction, reaction, gossip, taxiNode, spots = { [uiMapID] = { x, y, n, ... } } }"),
+        write_table("npcs", npcs, "[npcID] = { name, title, minLevel, maxLevel, boss, class, type, faction, reaction, gossip, taxiNode, display, spots = { [uiMapID] = { x, y, n, ... } } }"),
         write_table("objects", objects, "[objectID] = { name, spots = { [uiMapID] = { x, y, n, ... } } }"),
         write_table("quests", quests, "[questID] = { title, text, level, group, frequency, xp, money, objectives, starts / ends = { npc = {ids}, object = {ids}, item = {ids} }, required, currencies = { [currencyID] = amount }, races, classes, factions, accepted = spots, objectiveSpots = { [index] = spots } }"),
         write_table("vendors", vendors, "[npcID] = { seen, items = { [itemID] = { price, stack, limit, extended, costs = { { amount, item, currency } } } } }"),
@@ -828,7 +829,8 @@ def build(data):
         write_table("instances", {i: {"name": v.get("name"), "type": v.get("type"), "difficulties": v["difficulties"],
                                       "entrance": flat_spots(v["entrance"])} for i, v in data["instances"].items()},
                     "[instanceID] = { name, type, difficulties, entrance = { [uiMapID] = { x, y, n, ... } } }"),
-        write_table("encounters", data["encounters"], "[encounterID] = { name, instance, kills, wipes, npcs, difficulties }"),
+        write_table("encounters", {e: dict(v, spots=flat_spots(v.get("spots") or {})) for e, v in data["encounters"].items()},
+                    "[encounterID] = { name, instance, kills, wipes, npcs, difficulties, spots = { [uiMapID] = { x, y, n, ... } } }"),
         write_table("areas", {m: {name: {"zone": a.get("zone"), "spots": flat_spots(a["spots"])} for name, a in names.items()}
                               for m, names in data["areas"].items()},
                     "[uiMapID] = { [sub-zone name] = { zone, spots = { [uiMapID] = { x, y, n, ... } } } }"),

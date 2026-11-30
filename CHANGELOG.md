@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Creatures keep their model (`display`, from Tylesser - Collector 1.2.0).
+
 ## 1.1.1
 
 - Weekly data update: 1326 npcs, 181 quests, 230 objects, 31 vendors, 258 loot, 0 vignettes.

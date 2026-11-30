@@ -16,7 +16,7 @@ addons use it when it is installed.
 ```lua
 C_AddOns.LoadAddOn("TylesserData")
 local D = TylesserData
-D.NPC(197)                 -- { id, name, title, minLevel, maxLevel, spots = { { map, x, y, n } } ... }
+D.NPC(197)                 -- { id, name, title, minLevel, maxLevel, display, spots = { { map, x, y, n } } ... }
 D.NPCsOnMap(1429)          -- every NPC seen on a map, with its most seen spot
 D.FindNPC("Marshal Dughan")
 D.Object(1618), D.ObjectsOnMap(1429)
