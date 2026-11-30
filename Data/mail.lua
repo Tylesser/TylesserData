@@ -2,4 +2,15 @@
 -- ["<sender>: <subject>"] = { sender, subject, money, text, items } (NPCs and the game only)
 local _, ns = ...
 ns.data.mail = {
+  ["Alliance Auction House: Auction expired: Cerulean Dye"]={items={{count=1,item=249409}},sender="Alliance Auction House",subject="Auction expired: Cerulean Dye"},
+  ["Alliance Auction House: Auction expired: Embossed Leather Gloves"]={items={{count=1,item=4239}},sender="Alliance Auction House",subject="Auction expired: Embossed Leather Gloves"},
+  ["Alliance Auction House: Auction expired: Frilled Lichen"]={items={{count=1,item=249399}},sender="Alliance Auction House",subject="Auction expired: Frilled Lichen"},
+  ["Alliance Auction House: Auction expired: Headhunter's Slippers of the Sorcerer"]={items={{count=1,item=15350}},sender="Alliance Auction House",subject="Auction expired: Headhunter's Slippers of the Sorcerer"},
+  ["Alliance Auction House: Auction expired: Kaleidoscope Chain"]={items={{count=1,item=13084}},sender="Alliance Auction House",subject="Auction expired: Kaleidoscope Chain"},
+  ["Alliance Auction House: Auction expired: Manual: Major Healing Potion"]={items={{count=1,item=255729}},sender="Alliance Auction House",subject="Auction expired: Manual: Major Healing Potion"},
+  ["Alliance Auction House: Auction expired: Schematic: Mechanical Dragonling"]={items={{count=1,item=13311}},sender="Alliance Auction House",subject="Auction expired: Schematic: Mechanical Dragonling"},
+  ["Alliance Auction House: Auction expired: Schematic: Mithril Mechanical Dragonling"]={items={{count=1,item=10609}},sender="Alliance Auction House",subject="Auction expired: Schematic: Mithril Mechanical Dragonling"},
+  ["Alliance Auction House: Retrieving data"]={items={{count=1,item=13311}},money=4590,sender="Alliance Auction House",subject="Retrieving data"},
+  ["Sergeant Danneth: Thank you, Tylesser."]={sender="Sergeant Danneth",subject="Thank you, Tylesser.",text="Greetings, Tylesser. I just wanted to let you know that I've made my way to Dalaran and retrieved Randal. He's a spirited boy, and I'll do my best to ensure that he grows up strong.\n\nAria tells me that Randal shows some aptitude for magic, so I intend to transfer my commission from Nethergarde to Dalaran City so I can see to his education.\n\nThank you again for saving me, Tylesser. Both Randal and I are in your debt.\n\n-Danneth"},
+  ["Steamwheedle Lost and Found: Lost Item"]={items={{count=1,item=6893}},sender="Steamwheedle Lost and Found",subject="Lost Item",text="You seem to have lost something during your recent adventures and we are contractually obligated to return it to you.\n\nRegards,\nRix Xizzix; Steamwheedle Lost and Found\n\nP.S. This letter will self-destruct. Step away from the mailbox."},
 }

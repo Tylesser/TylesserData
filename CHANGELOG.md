@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Weekly data update: 1326 npcs, 181 quests, 230 objects, 31 vendors, 258 loot, 0 vignettes.
+
 ## 1.1.0
 
 - Quests keep the currencies they reward, and `TylesserData.QuestsRequiring(itemID)` lists the quests that ask for an item, with those rewards (used by Tylesser - Commerce Authority for crate Favor).

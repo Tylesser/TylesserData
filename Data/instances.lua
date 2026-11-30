@@ -2,4 +2,13 @@
 -- [instanceID] = { name, type, difficulties, entrance = { [uiMapID] = { x, y, n, ... } } }
 local _, ns = ...
 ns.data.instances = {
+  [47]={difficulties={0},entrance={[1414]={50.9,70.4,2}},name="Razorfen Kraul",type="party"},
+  [90]={difficulties={0},entrance={[1415]={43,53.7,3}},name="Gnomeregan",type="party"},
+  [109]={difficulties={0,1},entrance={[1435]={77.1,37.3,1}},name="Sunken Temple",type="party"},
+  [129]={difficulties={0},entrance={[1414]={53.2,71.2,6}},name="Razorfen Downs",type="party"},
+  [189]={difficulties={0},entrance={[1420]={85.1,31,5,85.3,32.2,1}},name="Scarlet Monastery",type="party"},
+  [289]={difficulties={0},entrance={[1422]={69.1,73.1,2}},name="Scholomance",type="party"},
+  [429]={difficulties={0},entrance={[1444]={64.9,29.8,2,62.8,24.9,2}},name="Dire Maul",type="party"},
+  [2974]={difficulties={0},entrance={[1447]={35,23.4,1}},name="Blackmaw Hold",type="party"},
+  [3001]={difficulties={0},entrance={[1449]={48.2,5.3,4}},name="The Shaper's Terrace",type="party"},
 }
