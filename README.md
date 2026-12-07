@@ -50,6 +50,8 @@ Positions are uiMapID and percent (0-100), as map pins and waypoints use.
 Found a mistake in the data, or have an idea? Go to [tylesser.com/feedback](https://tylesser.com/feedback/#tylesserdata).
 No GitHub account? Join the [Tylesser Discord](https://discord.gg/n2rEB6mRxF) and post in #bug-reports or #ideas.
 
+Like the addons? You can support them on [Buy Me a Coffee](https://buymeacoffee.com/tylesser). They stay free either way: supporting doesn't unlock anything in the game.
+
 ## Installation
 
 Install from CurseForge or Wago, or download the latest zip from
