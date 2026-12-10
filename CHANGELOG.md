@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Boss loot: what raid and dungeon bosses drop and how often per kill, from Tylesser - Collector 1.6.0 (`Loot("encounter", id)`; `Drops(itemID)` names the boss too).
+
 ## 1.2.1
 
 - Weekly data update: 3564 npcs, 752 quests, 843 objects, 138 vendors, 956 loot, 0 vignettes.

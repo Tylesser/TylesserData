@@ -824,7 +824,7 @@ def build(data):
         write_table("quests", quests, "[questID] = { title, text, level, group, frequency, xp, money, objectives, starts / ends = { npc = {ids}, object = {ids}, item = {ids} }, required, currencies = { [currencyID] = amount }, races, classes, factions, accepted = spots, objectiveSpots = { [index] = spots } }"),
         write_table("vendors", vendors, "[npcID] = { seen, items = { [itemID] = { price, stack, limit, extended, costs = { { amount, item, currency } } } } }"),
         write_table("trainers", trainers, "[npcID] = { type, services = { [spellID or \"name:rank\"] = { name, rank, level, cost, spell, skill, skillRank } } }"),
-        write_table("loot", loot, "[\"npc:<id>\" | \"object:<id>\" | \"fishing:<uiMapID>\"] = { opened, items = { [itemID] = { times, quantity } } }"),
+        write_table("loot", loot, "[\"npc:<id>\" | \"object:<id>\" | \"fishing:<uiMapID>\" | \"encounter:<encounterID>\" (boss loot: opened = kills)] = { opened, items = { [itemID] = { times, quantity } } }"),
         write_table("taxi", data["taxi"], "[nodeID] = { name, map, x, y, faction, master }"),
         write_table("instances", {i: {"name": v.get("name"), "type": v.get("type"), "difficulties": v["difficulties"],
                                       "entrance": flat_spots(v["entrance"])} for i, v in data["instances"].items()},

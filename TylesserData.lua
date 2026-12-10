@@ -196,7 +196,8 @@ end
 
 -- Drops -------------------------------------------------------------------------------------------------------------------
 
--- What a source dropped: kind "npc" | "object" | "fishing" (id = uiMapID). { opened, items = { { item, chance,
+-- What a source dropped: kind "npc" | "object" | "fishing" (id = uiMapID) | "encounter" (a boss's loot from the
+-- game's boss banner, id = encounterID, opened = the kills seen; Collector 1.6.0). { opened, items = { { item, chance,
 -- average } } }, chance 0-1 = times / opened, most likely first.
 function API.Loot(kind, id)
   local record = Data("loot")[kind .. ":" .. tostring(id)]

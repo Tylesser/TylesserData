@@ -25,6 +25,7 @@ D.QuestsOf("npc", 240, "starts"), D.QuestsOnMap(1429)
 D.Vendor(1250), D.VendorsSelling(159)
 D.Trainer(928), D.TrainersTeaching(spellID)
 D.Loot("npc", 299), D.Drops(itemID)   -- chances 0-1
+D.Loot("encounter", 1084)  -- a boss's loot (raids and dungeons): chance per kill
 D.FlightPoint(2), D.FlightPoints(mapID), D.FlightTime(fromNode, toNode)   -- seconds
 D.QuestsRewarding(itemID), D.ItemSources(itemID)   -- vendors, drops, quest rewards
 D.QuestsRequiring(itemID)                         -- quests that ask for it, with their currency rewards
